@@ -1,0 +1,5 @@
+// Per-person settings. Copy anything private into Local.xcconfig, which git ignores.
+// In xcconfig files "//" starts a comment, so a URL is written https:/$()/host
+RELAY_URL = http:/$()/localhost:8787
+PRODUCT_BUNDLE_IDENTIFIER = personal.remnote-watch-remote
+#include? "Local.xcconfig"

@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "watch-remote",
+  "name": "Watch Remote",
+  "author": "Watch Remote",
+  "repoUrl": "https://github.com/jostneilson/remnote-watch-remote",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0
+  },
+  "theme": [],
+  "enableOnMobile": true,
+  "description": "Study your flashcard queue from an Apple Watch: reveal, rate, undo and answer multiple choice from your wrist. Needs the companion watch app and your own relay.",
+  "requestNative": false,
+  "requiredScopes": [
+    {
+      "type": "All",
+      "level": "Read"
+    }
+  ],
+  "unlisted": true,
+  "projectUrl": "https://github.com/jostneilson/remnote-watch-remote",
+  "supportUrl": "https://github.com/jostneilson/remnote-watch-remote/issues"
+}

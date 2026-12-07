@@ -1,0 +1,21 @@
+name = "remnote-watch-relay"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "RelayHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RelayHub"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# The built plugin, so RemNote on iPad can load it. `npm run deploy` builds it first.
+[assets]
+directory = "public"
+html_handling = "none"

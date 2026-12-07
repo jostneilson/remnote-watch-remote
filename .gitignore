@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+watch/Local.xcconfig
+watch/.build/
+relay/public/
+plugin/PluginZip.zip

@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stand-in remote</title>
+<style>
+ body{background:#000;color:#fff;font:16px system-ui;max-width:320px;margin:24px auto;text-align:center}
+ button{font:600 18px system-ui;border:0;border-radius:14px;padding:22px 0;width:48%;margin:1%;color:#fff;background:#444}
+ .wide{width:100%}.again{background:#c62828}.hard{background:#ef6c00}.good{background:#2e7d32}.easy{background:#1565c0}
+ small{color:#999;display:block;margin:8px}
+</style>
+<h3 id="title">Stand-in remote</h3><div id="pad"></div><small id="info"></small>
+<script type="module">
+// Plays the watch's part so the plugin and relay can be tested without the watch.
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem('rnwr-token'), view = null, busy = false, times = [], note = '';
+const call = async (path, body) => {
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
+    headers: token ? { Authorization: 'Bearer ' + token } : {} });
+  if (r.status === 401) { localStorage.removeItem('rnwr-token'); location.reload(); }
+  return r.json();
+};
+const button = (label, cls, fn) => { const b = document.createElement('button'); b.textContent = label; b.className = cls; b.disabled = busy; b.onclick = fn; $('pad').append(b); };
+const apply = (v) => { if (!view || v.seq >= view.seq) view = v; render(); };
+async function send(action) {
+  if (busy) return;
+  busy = true; render();
+  const t = performance.now();
+  try {
+    const r = await call('/watch/command', { cmdId: crypto.randomUUID(), cardKey: view.state.cardKey, phase: view.state.phase, action });
+    times.push(performance.now() - t); note = r.status; apply(r.view);
+  } catch { note = 'network error'; }
+  busy = false; render();
+}
+function render() {
+  $('pad').innerHTML = '';
+  const s = view?.state, name = view?.devices.find((d) => d.id === view.deviceId)?.name;
+  $('title').textContent = !view?.deviceId ? 'No study device' : name;
+  if (s?.phase === 'front') button('Reveal', 'wide', () => send({ type: 'reveal' }));
+  else if (s?.phase === 'revealed' || s?.phase === 'mcVerdict') for (const r of ['again', 'hard', 'good', 'easy']) button(r, r, () => send({ type: 'rate', rating: r }));
+  else if (s?.phase === 'mc') for (let i = 0; i < s.optionCount; i++) button('ABCDEFGHIJKL'[i], '', () => send({ type: 'choose', option: i }));
+  else if (view?.deviceId) $('pad').textContent = s?.phase === 'done' ? 'Done' : s?.phase === 'other' ? 'Check your screen' : 'Open your RemNote queue';
+  if (s?.canUndo) button('Undo', 'wide', () => send({ type: 'undo' }));
+  const sorted = [...times].sort((a, b) => a - b);
+  const at = (q) => Math.round(sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]);
+  $('info').textContent = (note ? note + ' · ' : '') + (sorted.length ? `${sorted.length} taps, median ${at(0.5)} ms, p95 ${at(0.95)} ms` : '');
+}
+async function pair() {
+  const { code, pollSecret, error } = await call('/pair/start', {});
+  if (error) { $('info').textContent = error; return; }
+  $('pad').innerHTML = `<h1>${code}</h1><small>Type this into the plugin's "Watch pairing code" setting</small>`;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 2000));
+    const r = await call('/pair/poll', { code, pollSecret });
+    if (r.token) { token = r.token; localStorage.setItem('rnwr-token', token); return; }
+    if (r.error) return location.reload();
+  }
+}
+if (!token) await pair();
+for (;;) {
+  try { apply(await call('/watch/state?since=' + (view?.seq ?? -1))); }
+  catch { await new Promise((r) => setTimeout(r, 2000)); }
+}
+</script>
