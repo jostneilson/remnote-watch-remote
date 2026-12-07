@@ -1,7 +1,7 @@
 // A stand-in RemNote for exercising a remote: `npm run fake-device -- <pairing code>`.
 // STATE=revealed|mc|mcVerdict|done pins one screen instead of running a fake deck.
-import { Controller } from '../plugin/src/controller';
-import { Link } from '../plugin/src/link';
+import { Controller } from '../src/controller';
+import { Link } from '../src/link';
 import type { CardState } from '../shared/protocol';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 

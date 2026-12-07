@@ -2,7 +2,7 @@
  * Turns RemNote's queue into a CardState and applies remote commands to it.
  * The one rule: never act unless the screen still matches what the remote saw.
  */
-import type { Action, CardState, Command, CommandStatus, Rating } from '../../shared/protocol';
+import type { Action, CardState, Command, CommandStatus, Rating } from '../shared/protocol';
 
 export interface Queue {
   getCurrentCard(): Promise<{ _id: string } | undefined>;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Controller, type Queue } from '../src/controller';
-import type { Action, CardState, Command } from '../../shared/protocol';
+import type { Action, CardState, Command } from '../shared/protocol';
 
 function fakeQueue(cards = ['a', 'b', 'c']) {
   const q = {

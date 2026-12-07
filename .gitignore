@@ -9,4 +9,4 @@ build/
 watch/Local.xcconfig
 watch/.build/
 relay/public/
-plugin/PluginZip.zip
+PluginZip.zip

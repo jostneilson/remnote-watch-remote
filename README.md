@@ -1,28 +1,28 @@
-# RemNote Watch Remote
+# Watch Remote
 
-Apple Watch remote for the RemNote flashcard queue on Mac and iPad.
+Control the RemNote flashcard queue from an Apple Watch: reveal the answer, rate the card (Again, Hard, Good, Easy), undo, and answer multiple-choice cards with lettered buttons.
 
-    Watch app --HTTPS--> relay (Cloudflare Worker) <--WebSocket-- RemNote plugin
+## What you need
 
-- `shared/protocol.ts`  messages used by both sides
-- `relay/`              pairing, routing and the stand-in web remote (`/remote`)
-- `plugin/`             RemNote plugin; `src/controller.ts` holds the safety rules
-- `scripts/e2e.ts`      real relay + plugin code against a fake queue
+- The Watch Remote app on your Apple Watch.
+- A relay: a small server you deploy to your own free Cloudflare account. The code is in this repository (`relay/`).
 
-    npm install
-    npm test            # unit tests
-    npm run check       # type checks
-    npm run relay:dev   # relay on http://localhost:8787
-    npm run plugin:dev  # plugin on http://localhost:8091
-    npm run e2e         # needs relay:dev running
+## Setup
 
-Test changes with a throwaway RemNote deck, not real study cards.
+1. In this plugin's settings, set **Watch relay address** to your relay's address.
+2. Open the app on your watch. It shows a 6-digit code.
+3. Type the code into **Watch pairing code**. Pairing is saved with your RemNote account, so your other devices are paired too.
 
-## Deploying your own relay
+## Data and privacy
 
-    npx wrangler login
-    npm run deploy      # tests, builds the plugin, deploys relay + plugin files
+This plugin sends data to the relay address **you** enter, which is a third-party service (Cloudflare) running under your own account:
 
-Then put the relay address in the plugin settings and in `watch/Local.xcconfig` (see `watch/Config.xcconfig`).
+- **Sent:** whether the queue is open, whether the answer is showing, a random code for the current card, the number of multiple-choice options, and your device type (Mac or iPad).
+- **Not sent:** the text of your cards, your notes, or anything else in your knowledge base.
+- Only a watch you have paired can control your queue. Pairing codes expire after 5 minutes and access tokens are stored hashed.
 
-See `plugin/README.md` for what the plugin sends and why.
+The plugin uses RemNote's own queue functions (show answer, rate card, go back), so scheduling works exactly as when you click the buttons yourself.
+
+## Repository
+
+The RemNote plugin is at the top level (`src/`, `public/`). The relay is in `relay/` and the watch app in `watch/`. See `DEVELOPING.md`.

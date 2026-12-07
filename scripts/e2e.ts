@@ -1,7 +1,7 @@
 // End to end: real relay (wrangler dev) + real plugin Link and Controller + a fake RemNote queue.
 // Run with `npm run e2e` while `npm run relay:dev` is running.
-import { Controller } from '../plugin/src/controller';
-import { Link } from '../plugin/src/link';
+import { Controller } from '../src/controller';
+import { Link } from '../src/link';
 import type { RemoteView } from '../shared/protocol';
 
 const base = process.env.RELAY ?? 'http://localhost:8787';

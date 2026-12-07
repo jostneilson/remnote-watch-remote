@@ -3,18 +3,17 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "relay",
-    "plugin"
+    "relay"
   ],
   "scripts": {
     "test": "vitest run",
-    "check": "tsc -p relay && tsc -p plugin",
+    "check": "tsc -p relay && tsc -p .",
     "relay:dev": "npm run dev -w relay",
-    "plugin:dev": "npm run dev -w plugin",
-    "plugin:build": "npm run build -w plugin",
     "e2e": "esbuild scripts/e2e.ts --bundle --platform=node --format=esm --outfile=dist/e2e.mjs --log-level=warning && node dist/e2e.mjs",
     "fake-device": "esbuild scripts/fake-device.ts --bundle --platform=node --format=esm --outfile=dist/fake-device.mjs --log-level=warning && node dist/fake-device.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "dev": "node build.mjs --serve",
+    "build": "node build.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261203.1",
@@ -22,5 +21,10 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.171.1"
+  },
+  "dependencies": {
+    "@remnote/plugin-sdk": "^0.0.46",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2"
   }
 }

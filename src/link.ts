@@ -1,5 +1,5 @@
 /** The plugin's WebSocket to the relay, with reconnect and keepalive. */
-import { CLOSE_REPLACED, CLOSE_REVOKED, WS_PROTOCOL, type PluginMessage, type RelayMessage, type Command } from '../../shared/protocol';
+import { CLOSE_REPLACED, CLOSE_REVOKED, WS_PROTOCOL, type PluginMessage, type RelayMessage, type Command } from '../shared/protocol';
 
 export class Link {
   private ws: WebSocket | null = null;

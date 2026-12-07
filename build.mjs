@@ -7,7 +7,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const dist = join(here, 'dist');
+const dist = join(here, 'dist', 'plugin');
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(join(here, 'public'), dist, { recursive: true });
@@ -36,7 +36,7 @@ console.log('built', dist);
 if (!process.argv.includes('--serve')) {
   const { execSync } = await import('node:child_process');
   await rm(join(here, 'PluginZip.zip'), { force: true });
-  execSync('zip -qr ../PluginZip.zip .', { cwd: dist });
+  execSync(`zip -qr ${JSON.stringify(join(here, 'PluginZip.zip'))} .`, { cwd: dist });
   console.log('zip', join(here, 'PluginZip.zip'));
 }
 
